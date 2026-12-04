@@ -37,8 +37,8 @@
 
 El sistema sigue la arquitectura por capas validada en la literatura [8][12]:
 
-1. **Capa de medida.** Smart plugs con medida integrada (tipo Shelly Plug S,
-   16 A Schuko) entre cada carga y su toma. **[hipótesis]** número de unidades:
+1. **Capa de medida.** Smart plugs con medida integrada (tipo Shelly Plug S
+   Gen3, 12 A Schuko) entre cada carga y su toma. **[hipótesis]** número de unidades:
    5–8 según inventario definitivo de la sala. Como ampliación opcional, pinzas
    amperimétricas no invasivas (tipo SCT-013) para la línea general [8].
 2. **Capa de comunicaciones.** Los smart plugs publican sus medidas por MQTT
@@ -93,12 +93,12 @@ El sistema sigue la arquitectura por capas validada en la literatura [8][12]:
 
 | Partida | Estimación |
 |---|---|
-| 5–8 smart plugs con medida (15–20 €/ud) | 75–160 € |
+| 5–8 smart plugs con medida (Shelly Plug S Gen3, 20–25 €/ud) | 100–200 € |
 | Sensores interiores temp/humedad (2 ud) | ~10 € |
 | Material de red/cableado | ~10 € |
 | Raspberry Pi | 0 € (reutilizada) |
 | Software | 0 € (open source) |
-| **Total** | **~95–180 €** (límite: 200 €) |
+| **Total** | **~120–220 €** (límite: 200 €; el extremo alto se cubre con el plan B Tapo P110 o reduciendo unidades) |
 
 ## 3.6 Decisiones pendientes de confirmar
 
