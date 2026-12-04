@@ -65,8 +65,12 @@ El sistema sigue la arquitectura por capas validada en la literatura [8][12]:
   fabricación, calibración y mantenimiento de cada nodo. Los smart plugs
   comerciales con API local y medida integrada reducen el riesgo de despliegue
   y mantienen el presupuesto; la precisión de la medida por enchufe está
-  validada en la literatura [7]. La comparativa detallada de modelos (Shelly,
-  Sonoff, Tapo) se documentará en este capítulo antes de la compra.
+  validada en la literatura [7]. La comparativa de modelos se cerró en
+  noviembre de 2026 ([comparativa de sensores](../03_Diseno/COMPARATIVA_SENSORES_v0.1.md)):
+  se selecciona el **Shelly Plug S Gen3** (MQTT nativo, API local sin nube,
+  12 A/2500 W, ~20–25 €/ud), con el Tapo P110 EU como plan B si el presupuesto
+  aprieta; Sonoff queda descartado (S31 en formato US de 120 V sin versión
+  Schuko y POW no es enchufe, contrario a RNF2).
 - **MQTT frente a HTTP.** Justificado experimentalmente por el ahorro energético
   y el desacoplo (sección 2.3) [8].
 - **InfluxDB frente a TimescaleDB.** Ambas satisfacen los requisitos; la
