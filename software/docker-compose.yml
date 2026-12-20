@@ -1,0 +1,56 @@
+name: tfg-cultivo
+
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2
+    restart: unless-stopped
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./mosquitto:/mosquitto/config
+      - mosquitto-data:/mosquitto/data
+      - mosquitto-log:/mosquitto/log
+    command: ["mosquitto", "-c", "/mosquitto/config/docker.conf"]
+
+  grafana:
+    image: grafana/grafana:11.6.0
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?Define GRAFANA_ADMIN_PASSWORD en .env}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      INFLUX_URL: ${INFLUX_URL:-http://influxdb:8086}
+      INFLUX_ORG: ${INFLUX_ORG:?Define INFLUX_ORG en .env}
+      INFLUX_BUCKET: ${INFLUX_BUCKET:?Define INFLUX_BUCKET en .env}
+      INFLUX_TOKEN: ${INFLUX_TOKEN:?Define INFLUX_TOKEN en .env}
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+
+  recolector:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      - mosquitto
+    environment:
+      MQTT_HOST: mosquitto
+      MQTT_PORT: "1883"
+      MQTT_USERNAME: ${MQTT_USERNAME:-tfg}
+      MQTT_PASSWORD: ${MQTT_PASSWORD:?Define MQTT_PASSWORD en .env}
+      MQTT_SAMPLE_INTERVAL: ${MQTT_SAMPLE_INTERVAL:-30}
+      SHELLY_DEVICES: ${SHELLY_DEVICES:?Define SHELLY_DEVICES en .env}
+      INFLUX_URL: ${INFLUX_URL:-http://influxdb:8086}
+      INFLUX_TOKEN: ${INFLUX_TOKEN:?Define INFLUX_TOKEN en .env}
+      INFLUX_ORG: ${INFLUX_ORG:?Define INFLUX_ORG en .env}
+      INFLUX_BUCKET: ${INFLUX_BUCKET:?Define INFLUX_BUCKET en .env}
+      INFLUX_INSTALLATION: ${INFLUX_INSTALLATION:-planta_uca}
+
+volumes:
+  mosquitto-data:
+  mosquitto-log:
+  grafana-data:

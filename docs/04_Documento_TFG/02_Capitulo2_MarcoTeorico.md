@@ -92,9 +92,9 @@ El almacenamiento de series temporales exige una base de datos adecuada al
 patrón de escritura (muchas inserciones, consultas agregadas por rangos). Las
 opciones dominantes en el ámbito abierto son InfluxDB y TimescaleDB (PostgreSQL
 extendido), y la visualización mediante Grafana, estándar de facto en
-monitorización de infraestructuras. La decisión definitiva entre ambas se
-documentará en el capítulo de diseño; ambas satisfacen los requisitos de
-resolución temporal y retención del proyecto.
+monitorización de infraestructuras. Para este sistema se selecciona InfluxDB
+2.x por simplicidad de despliegue y adopción en monitorización IoT; TimescaleDB
+queda como alternativa evaluada. La decisión se justifica en el capítulo 3.
 
 ## 2.5 Variables ambientales: contextualización del consumo
 

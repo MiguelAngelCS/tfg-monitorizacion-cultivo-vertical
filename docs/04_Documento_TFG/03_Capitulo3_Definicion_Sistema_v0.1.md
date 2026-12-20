@@ -47,9 +47,11 @@ El sistema sigue la arquitectura por capas validada en la literatura [8][12]:
    publish/subscribe.
 3. **Capa de concentración y almacenamiento.** Raspberry Pi (reutilizando la
    instalada en la sala **[hipótesis a confirmar: modelo y disponibilidad]**)
-   alojando: broker Mosquitto, recolector de datos (Telegraf o script propio) y
-   base de datos temporal. Decisión pendiente: **InfluxDB** vs **TimescaleDB** —
-   criterio: facilidad de mantenimiento y copias de seguridad.
+   alojando el broker Mosquitto, el recolector de datos desarrollado en Python y
+   **InfluxDB 2.x** como base de datos temporal definitiva. Se utiliza un bucket
+   por instalación para separar los datos del laboratorio y de la planta piloto.
+   SQLite queda limitado a la validación inicial del piloto y sus registros se
+   pueden exportar y migrar a InfluxDB.
 4. **Capa de visualización.** Grafana sobre la misma Raspberry Pi (o acceso web
    remoto según permita la red universitaria), con cuadros de mando por carga y
    agregados.
@@ -73,9 +75,13 @@ El sistema sigue la arquitectura por capas validada en la literatura [8][12]:
   Schuko y POW no es enchufe, contrario a RNF2).
 - **MQTT frente a HTTP.** Justificado experimentalmente por el ahorro energético
   y el desacoplo (sección 2.3) [8].
-- **InfluxDB frente a TimescaleDB.** Ambas satisfacen los requisitos; la
-  decisión se tomará en la fase de desarrollo con una comparativa operativa
-  (consumo de recursos en la Raspberry Pi, facilidad de backup).
+- **InfluxDB 2.x como base de datos definitiva.** Se selecciona por su despliegue
+  sencillo junto a Grafana y por su adopción habitual en monitorización IoT y
+  series temporales. TimescaleDB se evalúa como alternativa y se descarta para
+  este proyecto porque supone mantener PostgreSQL y su extensión, una mayor
+  complejidad de despliegue que no aporta una ventaja necesaria para los
+  requisitos actuales. SQLite se reserva para el piloto inicial, con exportación
+  CSV y migración de las mediciones a InfluxDB para la fase definitiva.
 - **Raspberry Pi como concentrador.** Validada como hub central en sistemas
   equivalentes [8]; reutiliza hardware ya instalado (coste cero).
 

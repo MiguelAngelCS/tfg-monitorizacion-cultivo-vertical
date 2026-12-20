@@ -12,7 +12,7 @@ El piloto debe demostrar que el sistema obtiene medidas periódicas, las almacen
 
 El prototipo trabaja exclusivamente en modo lectura. La única orden MQTT enviada al enchufe es `status_update`, que solicita el estado del componente `switch:0`. No se envían órdenes de conmutación ni se modifican parámetros eléctricos del dispositivo.
 
-La base de datos SQLite se emplea en esta primera validación por no requerir servicios adicionales. La decisión entre InfluxDB y TimescaleDB para el despliegue definitivo se mantiene abierta; el CSV permite trasladar las mediciones a cualquiera de esas plataformas.
+SQLite se emplea únicamente en esta validación inicial por no requerir servicios adicionales. El sistema definitivo utiliza **InfluxDB 2.x**, con un bucket por instalación. El mismo broker Mosquitto puede alimentar simultáneamente el recolector SQLite del piloto y el escritor InfluxDB; además, las filas ya registradas se pueden exportar a CSV y migrar a InfluxDB con `software/migrar_sqlite_influx.py`. TimescaleDB queda documentada como alternativa evaluada y descartada por su mayor complejidad de despliegue para este proyecto.
 
 ## 3. Material del piloto
 
